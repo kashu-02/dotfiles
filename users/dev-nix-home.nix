@@ -55,7 +55,10 @@
     EDITOR = "vim";
   };
 
-  services.orca.enable = true;
+  services.orca = {
+    enable = true;
+    pairingAddress = "172.16.10.10";
+  };
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;

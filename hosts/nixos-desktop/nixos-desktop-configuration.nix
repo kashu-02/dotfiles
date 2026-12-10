@@ -3,6 +3,7 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 {
+  config,
   pkgs,
   inputs,
   ...
@@ -239,6 +240,10 @@
     ports = [ 56756 ];
   };
   programs.mosh.enable = true;
+
+  networking.firewall.interfaces.vlan100.allowedTCPPorts = [
+    config.home-manager.users.kashu.services.orca.port
+  ];
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

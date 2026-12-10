@@ -60,6 +60,7 @@
   services.orca = {
     enable = true;
     port = 6769;
+    pairingAddress = "172.16.10.11";
     dataDirectory = "${config.xdg.dataHome}/orca-server";
   };
 

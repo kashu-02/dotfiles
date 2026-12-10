@@ -15,7 +15,11 @@ in
     port = lib.mkOption {
       type = lib.types.port;
       default = 6768;
-      description = "Loopback port for the Orca server.";
+      description = "TCP port for the Orca server.";
+    };
+    pairingAddress = lib.mkOption {
+      type = lib.types.nonEmptyStr;
+      description = "Address advertised to Orca clients in pairing links.";
     };
     dataDirectory = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
@@ -34,7 +38,7 @@ in
           "PATH=${config.home.profileDirectory}/bin:/run/current-system/sw/bin"
         ]
         ++ lib.optional (cfg.dataDirectory != null) "ORCA_USER_DATA_PATH=${cfg.dataDirectory}";
-        ExecStart = "${package}/bin/orca serve --supervise --no-pairing --bind 127.0.0.1 --port ${toString cfg.port} --pairing-address 127.0.0.1";
+        ExecStart = "${package}/bin/orca serve --supervise --no-pairing --bind 0.0.0.0 --port ${toString cfg.port} --pairing-address ${lib.escapeShellArg cfg.pairingAddress}";
         Restart = "on-failure";
         RestartSec = "10s";
       };
