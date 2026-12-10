@@ -163,6 +163,7 @@
   users.users.kashu = {
     isNormalUser = true;
     description = "kashu";
+    linger = true;
     extraGroups = [
       "wheel"
       "docker"

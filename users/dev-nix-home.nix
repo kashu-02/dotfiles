@@ -55,6 +55,8 @@
     EDITOR = "vim";
   };
 
+  services.orca.enable = true;
+
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }

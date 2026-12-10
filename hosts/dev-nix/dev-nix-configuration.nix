@@ -102,6 +102,7 @@
   users.users.kashu = {
     isNormalUser = true;
     description = "kashu";
+    linger = true;
     extraGroups = [
       "networkmanager"
       "wheel"
