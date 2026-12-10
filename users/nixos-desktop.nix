@@ -4,6 +4,7 @@
   imports = [
     ./packages/common.nix
     ./packages/common-linux.nix
+    ./packages/llm/orca.nix
     ./packages/linux-desktop.nix
     ./packages/hyprland/hyprland.nix
   ];
