@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   imports = [
     ./agent-skills.nix
@@ -8,4 +8,6 @@
     ./ix-toolkit.nix
     ./opencode.nix
   ];
+
+  home.packages = [ pkgs.llm-agents.muse-code ];
 }
