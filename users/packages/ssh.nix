@@ -1,4 +1,5 @@
-_: {
+{ pkgs, ... }:
+{
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
@@ -17,6 +18,13 @@ _: {
       IdentitiesOnly = true;
       IdentityFile = "~/.ssh/github";
       User = "git";
+    };
+    settings."zoo-mgmt" = {
+      HostName = "zoo-mgmt.zli.works";
+      IdentitiesOnly = true;
+      IdentityFile = "~/.ssh/github";
+      User = "ubixmox";
+      ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
     };
     settings."dev-nix" = {
       HostName = "home.kashu.dev";
