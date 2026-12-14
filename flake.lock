@@ -193,11 +193,11 @@
     "google-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797025859,
-        "narHash": "sha256-eaPyKZAPTa38BbOUkIS2wv+9JTRWxdRtFD2uFOrAHg8=",
+        "lastModified": 1797229224,
+        "narHash": "sha256-9s6fHPomDQX5XevVsT5nfV7T1zL/eaHC+vC918PB/wc=",
         "owner": "google",
         "repo": "skills",
-        "rev": "28e9c53a55d63aba90db1b675ed06f24278a6455",
+        "rev": "e0e0e1e496bf98eeadb6cae905e27002dcb1d244",
         "type": "github"
       },
       "original": {
@@ -234,11 +234,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796531898,
-        "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
+        "lastModified": 1797138132,
+        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
+        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
         "type": "github"
       },
       "original": {
@@ -513,11 +513,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796321740,
-        "narHash": "sha256-6/4DzT6wYVAJ/EQnJDQrnXztO4bUMQQDYqRnitmegls=",
+        "lastModified": 1796672922,
+        "narHash": "sha256-xDkQhv+Ywr9uwv64NII/y90KmisazUWbwtymKYey0Q0=",
         "owner": "hyprwm",
         "repo": "hyprpaper",
-        "rev": "8d429b75411dc1140c75e84f58dceca1ca65fb74",
+        "rev": "c642b4101c01fa735752c3e747b5b41139c1cb17",
         "type": "github"
       },
       "original": {
@@ -784,11 +784,11 @@
     "imozuru": {
       "flake": false,
       "locked": {
-        "lastModified": 1795666502,
-        "narHash": "sha256-Bb6jSbA8EJ1UKbxdvlvFo9tnL+H6wE9XSmzjrinse70=",
+        "lastModified": 1796968579,
+        "narHash": "sha256-uiwlaJHWakR2V+fn0qK1nTwTOA8oATWnunB7RvqY6Ss=",
         "owner": "MaryCache",
         "repo": "imozuru",
-        "rev": "d33a9d8b261293b6051ec74f135f6b726d58b1be",
+        "rev": "21740091581f35d6d6e15dfa4c31b7fa84581c59",
         "type": "github"
       },
       "original": {
@@ -821,11 +821,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797129247,
-        "narHash": "sha256-ucsVAaU3NytWxd2iTk/WYncsn2NLQMFoiaRHExBxpfg=",
+        "lastModified": 1797151152,
+        "narHash": "sha256-UImoV5FV4aukterQMq4jKYE2kC90qw8UqGq39qScArc=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "428ae45b531853753cd09de94523b0691feec3c3",
+        "rev": "74eb504725e496cc94f6b8d9092ec09bda4a009e",
         "type": "github"
       },
       "original": {
@@ -909,11 +909,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796122893,
-        "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
+        "lastModified": 1797024251,
+        "narHash": "sha256-9VCZAHS3oQT7vzDKhjNkBHUmtvBx/83xRaDsR0+qYyc=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
+        "rev": "5845f98838c97f955775009bea141c8e442b692c",
         "type": "github"
       },
       "original": {
@@ -957,11 +957,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1796576618,
-        "narHash": "sha256-h7lJO3BUltcqPIdEtJEOHYvw5J+h1TPVITwwHfMywPs=",
+        "lastModified": 1797231856,
+        "narHash": "sha256-BZBMQM2DaxTJcX0jWthF73qxO1r7w/rh1H9LrcH9P68=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0cc731369dab21cc9ec03d292e6a7db518ec259e",
+        "rev": "f762712ad3c59e6d353236a5f079ef6f3ef6625c",
         "type": "github"
       },
       "original": {
@@ -1048,11 +1048,11 @@
     "routeros-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1795267504,
-        "narHash": "sha256-ba/CMstCa+xsi1WcOjBWHwwuFlnUVSCIXQIP5ov2RlM=",
+        "lastModified": 1797216279,
+        "narHash": "sha256-z9FrcJnnlh5T6Rs/U+q6Wq/C3tSYNSjTlXb/Sx31IB8=",
         "owner": "tikoci",
         "repo": "routeros-skills",
-        "rev": "09eda2318e5d73c654b38a8b70f3f73d639693c9",
+        "rev": "6730ab742efc55f701591c102d476b4b319357c4",
         "type": "github"
       },
       "original": {
@@ -1144,11 +1144,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796276933,
-        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
         "type": "github"
       },
       "original": {
