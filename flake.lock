@@ -193,11 +193,11 @@
     "google-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797229224,
-        "narHash": "sha256-9s6fHPomDQX5XevVsT5nfV7T1zL/eaHC+vC918PB/wc=",
+        "lastModified": 1797619141,
+        "narHash": "sha256-hSMSoWh9mtLFLAtue1Bizi04udbZdrntWLOt8WJwDZI=",
         "owner": "google",
         "repo": "skills",
-        "rev": "e0e0e1e496bf98eeadb6cae905e27002dcb1d244",
+        "rev": "97e364b0c4c4d8dd6e5e6f22fc6091fc29e21dde",
         "type": "github"
       },
       "original": {
@@ -821,11 +821,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797151152,
-        "narHash": "sha256-UImoV5FV4aukterQMq4jKYE2kC90qw8UqGq39qScArc=",
+        "lastModified": 1797597011,
+        "narHash": "sha256-4sg7DfKQmSZuhx3QFCCiKb2En+0GtFQ7ZxTDH7EtRN8=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "74eb504725e496cc94f6b8d9092ec09bda4a009e",
+        "rev": "42cab1c1feb37d6cb2d29e65a0d8fc0138753202",
         "type": "github"
       },
       "original": {
@@ -839,11 +839,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797029163,
-        "narHash": "sha256-3dxeQtuTRfbTqWE3wlqvm8FVi31URREvUTb02rzsOrk=",
+        "lastModified": 1797616896,
+        "narHash": "sha256-K52DezDum69khYfKg2mcmLkvrRFRH3xEm09tR2gtJTM=",
         "owner": "natsukium",
         "repo": "mcp-servers-nix",
-        "rev": "a80414d3d77e380ddb7200377f6754989c29bc19",
+        "rev": "7760caeda1fbd7f6c1c3283e4d8233e9e1407ac9",
         "type": "github"
       },
       "original": {
@@ -857,11 +857,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797015657,
-        "narHash": "sha256-hFgLZ5DwmsBDdhL8HjTaE6Q2rJvrYmpFCCCV0RMbHac=",
+        "lastModified": 1797627656,
+        "narHash": "sha256-f1y6h4bf14d5NWDjZH4wmFc3UEvhcX0rBP8GyOKpcFY=",
         "owner": "ryoppippi",
         "repo": "nix-claude-code",
-        "rev": "47100fe681149ae102aacfd2cb8028371627675d",
+        "rev": "f1f389bd786dd5e2c55a831d2cb5a59bccdf80be",
         "type": "github"
       },
       "original": {
@@ -1048,11 +1048,11 @@
     "routeros-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797216279,
-        "narHash": "sha256-z9FrcJnnlh5T6Rs/U+q6Wq/C3tSYNSjTlXb/Sx31IB8=",
+        "lastModified": 1797543626,
+        "narHash": "sha256-plVKlFPbRy0iC/3yaz78rHUztC601eIfdfCMBkgXmQo=",
         "owner": "tikoci",
         "repo": "routeros-skills",
-        "rev": "6730ab742efc55f701591c102d476b4b319357c4",
+        "rev": "8bfc48199dc5febfc9658c3960629d11bc334d37",
         "type": "github"
       },
       "original": {
