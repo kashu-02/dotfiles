@@ -35,13 +35,23 @@ jobs:
           eval_drvs() {
             local flake_ref="$1"
             local nixos darwin
-            nixos=$(nix eval --json "${flake_ref}#nixosConfigurations" --apply 'builtins.mapAttrs (_: v: v.config.system.build.toplevel.drvPath)')
-            darwin=$(nix eval --json "${flake_ref}#darwinConfigurations" --apply 'builtins.mapAttrs (_: v: v.system.drvPath)')
+            # errexit is not inherited inside $(...), so check each eval explicitly.
+            if ! nixos=$(nix eval --json "${flake_ref}#nixosConfigurations" --apply 'builtins.mapAttrs (_: v: v.config.system.build.toplevel.drvPath)'); then
+              echo "::error::nix eval of nixosConfigurations failed for ${flake_ref} (see the evaluation error above)." >&2
+              return 1
+            fi
+            if ! darwin=$(nix eval --json "${flake_ref}#darwinConfigurations" --apply 'builtins.mapAttrs (_: v: v.system.drvPath)'); then
+              echo "::error::nix eval of darwinConfigurations failed for ${flake_ref} (see the evaluation error above)." >&2
+              return 1
+            fi
             jq -n --argjson nixos "$nixos" --argjson darwin "$darwin" '{nixos: $nixos, darwin: $darwin}'
           }
 
           echo "Evaluating HEAD derivations..."
-          head_json=$(eval_drvs ".")
+          if ! head_json=$(eval_drvs "."); then
+            echo "::error::Failed to evaluate HEAD configurations; fix the evaluation error above."
+            exit 1
+          fi
           echo "$head_json" | jq .
 
           if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then

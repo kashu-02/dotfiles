@@ -8,6 +8,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./kashu-lab-nixos-hardware-configuration.nix
+    ../common/libvirt-cloud-hypervisor.nix
   ];
 
   # Bootloader.
