@@ -91,13 +91,18 @@ jobs:
           client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
           attic-token: ${{ secrets.ATTIC_READ_TOKEN }}
+      # Key the store cache on the Nix version: a store restored from a Nix with a
+      # different DB schema makes cache-nix-action's DB merge fail.
+      - name: Get Nix version
+        id: nixver
+        run: echo "version=$(nix --version | tr -cs '[:alnum:].' '-' | sed 's/-*$//')" >> "$GITHUB_OUTPUT"
       - name: Restore and save Nix store
         uses: nix-community/cache-nix-action@v7
         with:
-          primary-key: nix-${{ runner.os }}-nixos-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'hosts/**', 'users/**') }}
+          primary-key: nix-${{ runner.os }}-nixos-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'hosts/**', 'users/**') }}
           restore-prefixes-first-match: |
-            nix-${{ runner.os }}-nixos-${{ hashFiles('flake.lock') }}-
-            nix-${{ runner.os }}-nixos-
+            nix-${{ runner.os }}-nixos-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-
+            nix-${{ runner.os }}-nixos-${{ steps.nixver.outputs.version }}-
           gc-max-store-size-linux: 5G
           purge: true
           purge-prefixes: nix-${{ runner.os }}-nixos-
@@ -149,13 +154,18 @@ jobs:
           client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
           attic-token: ${{ secrets.ATTIC_READ_TOKEN }}
+      # Key the store cache on the Nix version: a store restored from a Nix with a
+      # different DB schema makes cache-nix-action's DB merge fail.
+      - name: Get Nix version
+        id: nixver
+        run: echo "version=$(nix --version | tr -cs '[:alnum:].' '-' | sed 's/-*$//')" >> "$GITHUB_OUTPUT"
       - name: Restore and save Nix store
         uses: nix-community/cache-nix-action@v7
         with:
-          primary-key: nix-${{ runner.os }}-darwin-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'hosts/**', 'users/**') }}
+          primary-key: nix-${{ runner.os }}-darwin-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'hosts/**', 'users/**') }}
           restore-prefixes-first-match: |
-            nix-${{ runner.os }}-darwin-${{ hashFiles('flake.lock') }}-
-            nix-${{ runner.os }}-darwin-
+            nix-${{ runner.os }}-darwin-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-
+            nix-${{ runner.os }}-darwin-${{ steps.nixver.outputs.version }}-
           gc-max-store-size-macos: 5G
           purge: true
           purge-prefixes: nix-${{ runner.os }}-darwin-
