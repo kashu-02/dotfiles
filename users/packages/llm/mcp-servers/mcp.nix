@@ -26,6 +26,13 @@ let
   mcp-nixos = pkgs.unstable.mcp-nixos.override {
     python3Packages = pkgs.unstable.python3Packages.overrideScope (
       _final: prev: {
+        # 同じ理由で再ビルドされる anthropic も、macOS サンドボックスで
+        # 接続拒否の扱いが異なるテストが 1 件落ちる。
+        anthropic = prev.anthropic.overridePythonAttrs (old: {
+          disabledTests = (old.disabledTests or [ ]) ++ [
+            "test_aiohttp_refused_connection_is_not_a_timeout"
+          ];
+        });
         fastmcp = prev.fastmcp.overridePythonAttrs (old: {
           disabledTests = (old.disabledTests or [ ]) ++ [
             "test_storage_data_structure"
