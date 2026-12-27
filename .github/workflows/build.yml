@@ -35,13 +35,23 @@ jobs:
           eval_drvs() {
             local flake_ref="$1"
             local nixos darwin
-            nixos=$(nix eval --json "${flake_ref}#nixosConfigurations" --apply 'builtins.mapAttrs (_: v: v.config.system.build.toplevel.drvPath)')
-            darwin=$(nix eval --json "${flake_ref}#darwinConfigurations" --apply 'builtins.mapAttrs (_: v: v.system.drvPath)')
+            # errexit is not inherited inside $(...), so check each eval explicitly.
+            if ! nixos=$(nix eval --json "${flake_ref}#nixosConfigurations" --apply 'builtins.mapAttrs (_: v: v.config.system.build.toplevel.drvPath)'); then
+              echo "::error::nix eval of nixosConfigurations failed for ${flake_ref} (see the evaluation error above)." >&2
+              return 1
+            fi
+            if ! darwin=$(nix eval --json "${flake_ref}#darwinConfigurations" --apply 'builtins.mapAttrs (_: v: v.system.drvPath)'); then
+              echo "::error::nix eval of darwinConfigurations failed for ${flake_ref} (see the evaluation error above)." >&2
+              return 1
+            fi
             jq -n --argjson nixos "$nixos" --argjson darwin "$darwin" '{nixos: $nixos, darwin: $darwin}'
           }
 
           echo "Evaluating HEAD derivations..."
-          head_json=$(eval_drvs ".")
+          if ! head_json=$(eval_drvs "."); then
+            echo "::error::Failed to evaluate HEAD configurations; fix the evaluation error above."
+            exit 1
+          fi
           echo "$head_json" | jq .
 
           if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
@@ -81,13 +91,18 @@ jobs:
           client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
           attic-token: ${{ secrets.ATTIC_READ_TOKEN }}
+      # Key the store cache on the Nix version: a store restored from a Nix with a
+      # different DB schema makes cache-nix-action's DB merge fail.
+      - name: Get Nix version
+        id: nixver
+        run: echo "version=$(nix --version | tr -cs '[:alnum:].' '-' | sed 's/-*$//')" >> "$GITHUB_OUTPUT"
       - name: Restore and save Nix store
         uses: nix-community/cache-nix-action@v7
         with:
-          primary-key: nix-${{ runner.os }}-nixos-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'hosts/**', 'users/**') }}
+          primary-key: nix-${{ runner.os }}-nixos-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'hosts/**', 'users/**') }}
           restore-prefixes-first-match: |
-            nix-${{ runner.os }}-nixos-${{ hashFiles('flake.lock') }}-
-            nix-${{ runner.os }}-nixos-
+            nix-${{ runner.os }}-nixos-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-
+            nix-${{ runner.os }}-nixos-${{ steps.nixver.outputs.version }}-
           gc-max-store-size-linux: 5G
           purge: true
           purge-prefixes: nix-${{ runner.os }}-nixos-
@@ -139,13 +154,18 @@ jobs:
           client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
           attic-token: ${{ secrets.ATTIC_READ_TOKEN }}
+      # Key the store cache on the Nix version: a store restored from a Nix with a
+      # different DB schema makes cache-nix-action's DB merge fail.
+      - name: Get Nix version
+        id: nixver
+        run: echo "version=$(nix --version | tr -cs '[:alnum:].' '-' | sed 's/-*$//')" >> "$GITHUB_OUTPUT"
       - name: Restore and save Nix store
         uses: nix-community/cache-nix-action@v7
         with:
-          primary-key: nix-${{ runner.os }}-darwin-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'hosts/**', 'users/**') }}
+          primary-key: nix-${{ runner.os }}-darwin-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'hosts/**', 'users/**') }}
           restore-prefixes-first-match: |
-            nix-${{ runner.os }}-darwin-${{ hashFiles('flake.lock') }}-
-            nix-${{ runner.os }}-darwin-
+            nix-${{ runner.os }}-darwin-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-
+            nix-${{ runner.os }}-darwin-${{ steps.nixver.outputs.version }}-
           gc-max-store-size-macos: 5G
           purge: true
           purge-prefixes: nix-${{ runner.os }}-darwin-

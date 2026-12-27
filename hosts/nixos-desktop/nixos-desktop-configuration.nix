@@ -13,6 +13,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./nixos-desktop-hardware-configuration.nix
+    ../common/libvirt-cloud-hypervisor.nix
     ../common/memory-pressure.nix
   ];
 
