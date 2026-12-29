@@ -83,7 +83,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: DeterminateSystems/determinate-nix-action@v3
+      # Pinned: from v3.25.0 on, Determinate Nix creates the store DB with an extra
+      # ValidPaths.provenance column that cache-nix-action's merge script does not
+      # know, so every cache restore fails ("table ValidPaths has 9 columns but 10
+      # values were supplied"). Go back to @v3 once this is fixed upstream:
+      # https://github.com/nix-community/cache-nix-action/issues/372
+      - uses: DeterminateSystems/determinate-nix-action@v3.24.5
       - name: Connect to home Attic cache
         id: attic
         uses: ./.github/actions/attic-cache
@@ -91,8 +96,8 @@ jobs:
           client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
           attic-token: ${{ secrets.ATTIC_READ_TOKEN }}
-      # Key the store cache on the Nix version: a store restored from a Nix with a
-      # different DB schema makes cache-nix-action's DB merge fail.
+      # Key the store cache on the Nix version so that a store DB is only ever
+      # restored into the Nix version (and DB schema) that wrote it.
       - name: Get Nix version
         id: nixver
         run: echo "version=$(nix --version | tr -cs '[:alnum:].' '-' | sed 's/-*$//')" >> "$GITHUB_OUTPUT"
@@ -146,7 +151,12 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: DeterminateSystems/determinate-nix-action@v3
+      # Pinned: from v3.25.0 on, Determinate Nix creates the store DB with an extra
+      # ValidPaths.provenance column that cache-nix-action's merge script does not
+      # know, so every cache restore fails ("table ValidPaths has 9 columns but 10
+      # values were supplied"). Go back to @v3 once this is fixed upstream:
+      # https://github.com/nix-community/cache-nix-action/issues/372
+      - uses: DeterminateSystems/determinate-nix-action@v3.24.5
       - name: Connect to home Attic cache
         id: attic
         uses: ./.github/actions/attic-cache
@@ -154,8 +164,8 @@ jobs:
           client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
           attic-token: ${{ secrets.ATTIC_READ_TOKEN }}
-      # Key the store cache on the Nix version: a store restored from a Nix with a
-      # different DB schema makes cache-nix-action's DB merge fail.
+      # Key the store cache on the Nix version so that a store DB is only ever
+      # restored into the Nix version (and DB schema) that wrote it.
       - name: Get Nix version
         id: nixver
         run: echo "version=$(nix --version | tr -cs '[:alnum:].' '-' | sed 's/-*$//')" >> "$GITHUB_OUTPUT"
