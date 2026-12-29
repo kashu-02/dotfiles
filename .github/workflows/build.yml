@@ -83,12 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Pinned: from v3.25.0 on, Determinate Nix creates the store DB with an extra
-      # ValidPaths.provenance column that cache-nix-action's merge script does not
-      # know, so every cache restore fails ("table ValidPaths has 9 columns but 10
-      # values were supplied"). Go back to @v3 once this is fixed upstream:
-      # https://github.com/nix-community/cache-nix-action/issues/372
-      - uses: DeterminateSystems/determinate-nix-action@v3.24.5
+      - uses: DeterminateSystems/determinate-nix-action@v3
       - name: Connect to home Attic cache
         id: attic
         uses: ./.github/actions/attic-cache
@@ -96,23 +91,11 @@ jobs:
           client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
           attic-token: ${{ secrets.ATTIC_READ_TOKEN }}
-      # Key the store cache on the Nix version so that a store DB is only ever
-      # restored into the Nix version (and DB schema) that wrote it.
-      - name: Get Nix version
-        id: nixver
-        run: echo "version=$(nix --version | tr -cs '[:alnum:].' '-' | sed 's/-*$//')" >> "$GITHUB_OUTPUT"
-      - name: Restore and save Nix store
-        uses: nix-community/cache-nix-action@v7
-        with:
-          primary-key: nix-${{ runner.os }}-nixos-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'hosts/**', 'users/**') }}
-          restore-prefixes-first-match: |
-            nix-${{ runner.os }}-nixos-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-
-            nix-${{ runner.os }}-nixos-${{ steps.nixver.outputs.version }}-
-          gc-max-store-size-linux: 5G
-          purge: true
-          purge-prefixes: nix-${{ runner.os }}-nixos-
-          purge-created: 0
-          purge-primary-key: never
+      # No cache-nix-action here: since v3.25.0 Determinate Nix creates the store DB
+      # with an extra ValidPaths.provenance column that its merge script cannot
+      # handle, so every cache restore fails. Attic and the public caches are used
+      # instead. It can be re-added once this is fixed:
+      # https://github.com/nix-community/cache-nix-action/issues/372
       - name: Dry-run NixOS configurations
         run: |
           targets=()
@@ -151,12 +134,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      # Pinned: from v3.25.0 on, Determinate Nix creates the store DB with an extra
-      # ValidPaths.provenance column that cache-nix-action's merge script does not
-      # know, so every cache restore fails ("table ValidPaths has 9 columns but 10
-      # values were supplied"). Go back to @v3 once this is fixed upstream:
-      # https://github.com/nix-community/cache-nix-action/issues/372
-      - uses: DeterminateSystems/determinate-nix-action@v3.24.5
+      - uses: DeterminateSystems/determinate-nix-action@v3
       - name: Connect to home Attic cache
         id: attic
         uses: ./.github/actions/attic-cache
@@ -164,23 +142,11 @@ jobs:
           client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
           attic-token: ${{ secrets.ATTIC_READ_TOKEN }}
-      # Key the store cache on the Nix version so that a store DB is only ever
-      # restored into the Nix version (and DB schema) that wrote it.
-      - name: Get Nix version
-        id: nixver
-        run: echo "version=$(nix --version | tr -cs '[:alnum:].' '-' | sed 's/-*$//')" >> "$GITHUB_OUTPUT"
-      - name: Restore and save Nix store
-        uses: nix-community/cache-nix-action@v7
-        with:
-          primary-key: nix-${{ runner.os }}-darwin-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-${{ hashFiles('flake.nix', 'hosts/**', 'users/**') }}
-          restore-prefixes-first-match: |
-            nix-${{ runner.os }}-darwin-${{ steps.nixver.outputs.version }}-${{ hashFiles('flake.lock') }}-
-            nix-${{ runner.os }}-darwin-${{ steps.nixver.outputs.version }}-
-          gc-max-store-size-macos: 5G
-          purge: true
-          purge-prefixes: nix-${{ runner.os }}-darwin-
-          purge-created: 0
-          purge-primary-key: never
+      # No cache-nix-action here: since v3.25.0 Determinate Nix creates the store DB
+      # with an extra ValidPaths.provenance column that its merge script cannot
+      # handle, so every cache restore fails. Attic and the public caches are used
+      # instead. It can be re-added once this is fixed:
+      # https://github.com/nix-community/cache-nix-action/issues/372
       - name: Dry-run Darwin configurations
         run: |
           targets=()
