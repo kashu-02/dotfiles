@@ -193,11 +193,11 @@
     "google-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1798575363,
-        "narHash": "sha256-l6jN4J3c62IHrvjZx+nFHBJLEQxXp5sgJCPi97ArAgI=",
+        "lastModified": 1798636283,
+        "narHash": "sha256-Fpmx1STw6gerH6hcjJ9WvsSBvoI+i9KV1rXKLu4xbaI=",
         "owner": "google",
         "repo": "skills",
-        "rev": "aa26401c87c91299c5482fe141509b6f802979a5",
+        "rev": "a1997c6750fd9130f05c22ec68b7e0afff743cf4",
         "type": "github"
       },
       "original": {
@@ -821,11 +821,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798580042,
-        "narHash": "sha256-rhwb+1Pg66e9mwq5Tif8jg+AFfj3B5CHPNWGaPVdeUw=",
+        "lastModified": 1798672661,
+        "narHash": "sha256-+O0+syt5IA2+GUOnzMYTYejy8rqjKL602nT/X9bgoXM=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "cbd339b987dfe005cc385a7d38a4d002b4a95433",
+        "rev": "463147707f62f6a438d631831bfc1652294a3a8f",
         "type": "github"
       },
       "original": {
@@ -839,11 +839,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1798584348,
-        "narHash": "sha256-9MEBg533M9j/eai0oNtwEdif5L37meI2wGopAKTy+A0=",
+        "lastModified": 1798587198,
+        "narHash": "sha256-2Z83OO15ByyBJxYx+u2d8xUbAD2MjqyHxKv0TEmsmd4=",
         "owner": "natsukium",
         "repo": "mcp-servers-nix",
-        "rev": "2692452b380a7004bb1825a11c1f1883844117e8",
+        "rev": "7eb84037328dd74f3ba0f90722c655deaacf6708",
         "type": "github"
       },
       "original": {
